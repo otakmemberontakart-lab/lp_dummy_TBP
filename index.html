@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titik Balik Pernikahan — Buka Lagi Percakapan dengan Pasanganmu dalam 48 Jam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:            #245B5A;
+    --teal-light:      #2E7170;
+    --terra:           #A65F45;
+    --terra-dark:      #8A4D36;
+    --terra-pale:      #F5EDE8;
+    --charcoal:        #4A3F35;
+    --cream:           #FAF7F2;
+    --cream-dark:      #F2EDE5;
+    --white:           #FFFFFF;
+    --forest:          #1C3A39;
+    --forest-deep:     #142B2A;
+    --text:            #1A1A1A;
+    --text-mid:        #3D3530;
+    --text-soft:       #6B6560;
+    --strike:          #B0A9A2;
+    --divider:         #E4DDD5;
+    --font-display:    'Playfair Display', Georgia, serif;
+    --font-body:       'Plus Jakarta Sans', sans-serif;
+    --r-sm:  8px;
+    --r-md:  14px;
+    --r-lg:  22px;
+    --r-xl:  32px;
+    --sh-sm: 0 2px 10px rgba(36,91,90,.08);
+    --sh-md: 0 8px 28px rgba(36,91,90,.13);
+    --sh-lg: 0 20px 60px rgba(36,91,90,.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(166,95,69,.55), 0 6px 24px rgba(166,95,69,.35); }
+    70%  { box-shadow: 0 0 0 14px rgba(166,95,69,0), 0 6px 24px rgba(166,95,69,.35); }
+    100% { box-shadow: 0 0 0 0 rgba(166,95,69,0),  0 6px 24px rgba(166,95,69,.35); }
+  }
+
+  @keyframes price-in {
+    from { opacity: 0; transform: translateX(20px) scale(.9); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--terra);
+    background: var(--terra-pale);
+    padding: 6px 14px;
+    border-radius: 40px;
+    margin-bottom: 18px;
+  }
+
+  .tag-light {
+    color: rgba(250,247,242,.85);
+    background: rgba(250,247,242,.12);
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; }
+
+  h1 { font-size: clamp(32px, 5.5vw, 56px); font-weight: 800; }
+  h2 { font-size: clamp(26px, 4vw, 42px); font-weight: 700; }
+  h3 { font-size: clamp(20px, 2.8vw, 28px); font-weight: 600; }
+
+  p { font-size: 16px; color: var(--text-mid); line-height: 1.8; }
+  p + p { margin-top: 18px; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--terra);
+    padding: 18px 38px;
+    border-radius: var(--r-md);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    animation: pulse-ring 2.8s infinite;
+    transition: background .2s, transform .15s;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+  .btn-primary:hover { background: var(--terra-dark); transform: translateY(-2px); }
+  .btn-primary .arrow { font-size: 20px; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    background: transparent;
+    padding: 16px 36px;
+    border-radius: var(--r-md);
+    border: 2px solid rgba(255,255,255,.4);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+  /* ── CONTAINERS ── */
+  .container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section { padding: 80px 0; }
+  .section-lg { padding: 100px 0; }
+
+  /* ─────────────────────────────────────────
+     HERO
+  ───────────────────────────────────────── */
+  #hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--forest-deep);
+  }
+
+  #hero .hero-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://drive.google.com/thumbnail?id=1bcT9-FT0eIIzUh6ukso1_3fdxatOAsDV&sz=w1200');
+    background-size: cover;
+    background-position: center 20%;
+    opacity: .88;
+  }
+
+  #hero .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(28,58,57,.1) 0%,
+      rgba(28,58,57,.2) 30%,
+      rgba(20,43,42,.75) 65%,
+      rgba(20,43,42,.97) 100%
+    );
+  }
+
+  #hero .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px 64px;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  #hero h1 {
+    color: var(--white);
+    text-shadow: 0 2px 20px rgba(0,0,0,.3);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  #hero h1 span { color: #E8A87C; font-style: normal; }
+
+  #hero .hero-sub {
+    font-size: 17px;
+    color: rgba(250,247,242,.85);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 580px;
+  }
+
+  #hero .hero-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  #hero .hero-note {
+    font-size: 13px;
+    color: rgba(250,247,242,.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ─────────────────────────────────────────
+     MASALAH
+  ───────────────────────────────────────── */
+  #masalah { background: var(--white); }
+
+  /* masalah: 3 elem stacked mobile, 2-col desktop */
+  .masalah-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .masalah-headline { order: 1; }
+  .masalah-grid .problem-img { order: 2; }
+  .masalah-body { order: 3; }
+
+  .masalah-grid .problem-img {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: var(--sh-lg);
+    max-height: 420px;
+  }
+  .masalah-grid .problem-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #masalah h2 { color: var(--teal); margin-bottom: 0; }
+  #masalah p  { color: var(--text-mid); }
+
+  .pain-list {
+    list-style: none;
+    margin: 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-mid);
+    padding: 12px 16px;
+    background: var(--cream);
+    border-radius: var(--r-sm);
+    border-left: 3px solid var(--terra);
+  }
+  .pain-list li::before {
+    content: '·';
+    color: var(--terra);
+    font-size: 22px;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  /* ─────────────────────────────────────────
+     SOCIAL PROOF #1
+  ───────────────────────────────────────── */
+  #sp1 { background: var(--cream-dark); }
+
+  .proof-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 36px 32px;
+    border-left: 5px solid var(--terra);
+    box-shadow: var(--sh-sm);
+    position: relative;
+  }
+
+  .proof-card::before {
+    content: '\201C';
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: var(--terra-pale);
+    position: absolute;
+    top: 12px;
+    left: 24px;
+    line-height: 1;
+  }
+
+  .proof-card .proof-body {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    padding-top: 24px;
+  }
+
+  .proof-card .proof-source {
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  #sp1 h2 { text-align: center; color: var(--teal); margin-bottom: 36px; }
+
+  /* ─────────────────────────────────────────
+     UNTUK SIAPA
+  ───────────────────────────────────────── */
+  #untuk-siapa { background: var(--forest); }
+
+  #untuk-siapa h2 { color: var(--white); margin-bottom: 12px; }
+  #untuk-siapa .section-intro { color: rgba(250,247,242,.7); margin-bottom: 36px; }
+
+  #untuk-siapa .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  #untuk-siapa .forwho-img {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: var(--sh-lg);
+  }
+  #untuk-siapa .forwho-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: rgba(250,247,242,.9);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .check-list .chk {
+    width: 24px;
+    height: 24px;
+    background: var(--terra);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--white);
+    margin-top: 2px;
+    font-weight: 800;
+  }
+
+  .not-for {
+    margin-top: 28px;
+    padding: 20px 20px 20px 24px;
+    background: rgba(255,255,255,.06);
+    border-radius: var(--r-md);
+    border-left: 3px solid rgba(255,255,255,.2);
+  }
+  .not-for .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,.5);
+    margin-bottom: 8px;
+  }
+  .not-for p {
+    font-size: 14px;
+    color: rgba(250,247,242,.65);
+    line-height: 1.6;
+  }
+
+  /* ─────────────────────────────────────────
+     AKAR MASALAH
+  ───────────────────────────────────────── */
+  #akar { background: var(--white); }
+
+  #akar h2 { color: var(--teal); margin-bottom: 28px; }
+
+  .insight-box {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+    border-radius: var(--r-lg);
+    padding: 32px;
+    border: 1px solid var(--divider);
+    margin: 28px 0;
+    text-align: center;
+  }
+  .insight-box .signal {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 3vw, 24px);
+    font-style: italic;
+    color: var(--teal);
+    line-height: 1.4;
+  }
+
+  /* ─────────────────────────────────────────
+     METODE
+  ───────────────────────────────────────── */
+  #metode { background: var(--cream-dark); }
+
+  #metode h2 { color: var(--teal); margin-bottom: 12px; }
+  #metode .intro { margin-bottom: 36px; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .step-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--white);
+    padding: 20px 22px;
+    border-radius: var(--r-md);
+    box-shadow: var(--sh-sm);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .step-item:hover { transform: translateY(-2px); box-shadow: var(--sh-md); }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-family: var(--font-body);
+  }
+  .step-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-family: var(--font-body);
+  }
+  .step-content p { font-size: 14px; color: var(--text-soft); line-height: 1.6; }
+
+  /* ─────────────────────────────────────────
+     HOW IT WORKS
+  ───────────────────────────────────────── */
+  #how { background: var(--white); }
+
+  #how h2 { color: var(--teal); text-align: center; margin-bottom: 8px; }
+  #how .how-sub { text-align: center; margin-bottom: 48px; color: var(--text-soft); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .how-card {
+    border: 2px solid var(--divider);
+    border-radius: var(--r-lg);
+    padding: 32px 28px;
+    position: relative;
+    background: var(--cream);
+    transition: border-color .2s, transform .2s;
+  }
+  .how-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .how-number {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .how-number::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--terra);
+    margin-top: 8px;
+  }
+  .how-card h3 { font-size: 19px; color: var(--teal); margin-bottom: 12px; }
+  .how-card p  { font-size: 15px; }
+  .how-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--terra);
+    background: var(--terra-pale);
+    padding: 6px 12px;
+    border-radius: 40px;
+  }
+
+  /* ─────────────────────────────────────────
+     ISI PRODUK
+  ───────────────────────────────────────── */
+  #produk { background: var(--cream-dark); }
+
+  #produk h2 { color: var(--teal); text-align: center; margin-bottom: 8px; }
+  #produk .produk-sub { text-align: center; color: var(--text-soft); margin-bottom: 48px; }
+
+  .mockup-wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 40px;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--sh-lg);
+  }
+  .mockup-wrap img { width: 100%; display: block; }
+
+  .produk-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .produk-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 26px 24px;
+    box-shadow: var(--sh-sm);
+    border-top: 4px solid var(--teal);
+    transition: box-shadow .2s;
+  }
+  .produk-card:hover { box-shadow: var(--sh-md); }
+  .produk-card .card-emoji { font-size: 32px; margin-bottom: 14px; }
+  .produk-card .card-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--teal);
+    padding: 4px 10px;
+    border-radius: 40px;
+    margin-bottom: 10px;
+  }
+  .produk-card h3 { font-size: 18px; color: var(--teal); margin-bottom: 10px; font-family: var(--font-display); }
+  .produk-card .page-count { font-size: 12px; color: var(--text-soft); margin-bottom: 10px; }
+  .produk-card p { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+
+  /* ─────────────────────────────────────────
+     SOCIAL PROOF #2, #3
+  ───────────────────────────────────────── */
+  #sp2 { background: var(--white); }
+  #sp3 { background: var(--cream-dark); }
+
+  /* ─────────────────────────────────────────
+     VALUE FRAMING
+  ───────────────────────────────────────── */
+  #value { background: var(--cream); }
+
+  #value h2 { color: var(--teal); margin-bottom: 24px; }
+
+  .compare-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .compare-item {
+    padding: 20px 24px;
+    border-radius: var(--r-md);
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .compare-item.bad {
+    background: #F9F0ED;
+    color: var(--text-mid);
+    border-left: 4px solid #D4A89A;
+  }
+  .compare-item.good {
+    background: #EDF3F3;
+    color: var(--text);
+    border-left: 4px solid var(--teal);
+    font-weight: 600;
+  }
+  .compare-item .icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  /* ─────────────────────────────────────────
+     PENAWARAN / CTA
+  ───────────────────────────────────────── */
+  #penawaran {
+    background: var(--forest);
+    padding: 80px 0;
+  }
+
+  #penawaran h2 { color: var(--white); text-align: center; margin-bottom: 8px; }
+  #penawaran .offer-sub { text-align: center; color: rgba(250,247,242,.7); margin-bottom: 48px; }
+
+  .offer-box {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--r-xl);
+    padding: 40px 28px;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .offer-mockup {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  }
+  .offer-mockup img { width: 100%; display: block; }
+
+  .offer-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .offer-includes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: rgba(250,247,242,.9);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .offer-includes li:last-child { border-bottom: none; }
+  .offer-includes .inc-check {
+    color: #7ECDC9;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .price-block { text-align: center; margin-bottom: 28px; }
+  .price-strike {
+    font-size: 22px;
+    color: var(--strike);
+    text-decoration: line-through;
+    font-weight: 600;
+    font-family: var(--font-body);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .price-final {
+    font-size: clamp(48px, 10vw, 72px);
+    font-weight: 800;
+    color: var(--terra);
+    font-family: var(--font-display);
+    line-height: 1;
+    display: block;
+    opacity: 0;
+  }
+  .price-final.revealed { animation: price-in .5s ease-out .3s forwards; }
+  .price-note {
+    font-size: 13px;
+    color: rgba(250,247,242,.5);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .risk-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .risk-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(250,247,242,.65);
+    background: rgba(255,255,255,.06);
+    padding: 6px 14px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .risk-badge .badge-icon { color: #7ECDC9; font-size: 14px; }
+
+  /* ─────────────────────────────────────────
+     FAQ
+  ───────────────────────────────────────── */
+  #faq { background: var(--white); }
+  #faq h2 { color: var(--teal); text-align: center; margin-bottom: 40px; }
+
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--divider);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .faq-item.open { border-color: var(--teal); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    gap: 16px;
+    transition: background .15s;
+  }
+  .faq-q:hover { background: var(--cream); }
+  .faq-item.open .faq-q { color: var(--teal); }
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--teal);
+    flex-shrink: 0;
+    transition: transform .3s, background .2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--teal); color: var(--white); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+  }
+  .faq-a-inner {
+    padding: 0 22px;
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+  .faq-item.open .faq-a { max-height: 300px; }
+  .faq-item.open .faq-a-inner { padding: 4px 22px 22px; }
+
+  /* ─────────────────────────────────────────
+     FOOTER CTA
+  ───────────────────────────────────────── */
+  #footer-cta {
+    background: var(--forest-deep);
+    padding: 72px 0;
+    text-align: center;
+  }
+  #footer-cta h2 { color: var(--white); margin-bottom: 16px; }
+  #footer-cta p  { color: rgba(250,247,242,.7); max-width: 520px; margin: 0 auto 36px; }
+  #footer-cta .small-note {
+    font-size: 13px;
+    color: rgba(250,247,242,.4);
+    margin-top: 20px;
+  }
+
+  /* ─────────────────────────────────────────
+     SECTION DIVIDERS
+  ───────────────────────────────────────── */
+  .wave-divider { width: 100%; overflow: hidden; line-height: 0; }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ─────────────────────────────────────────
+     RESPONSIVE — Desktop
+  ───────────────────────────────────────── */
+  @media (min-width: 768px) {
+    .section { padding: 100px 0; }
+
+    #untuk-siapa .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* masalah desktop: 2 col, headline+body kiri, image kanan */
+    .masalah-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 0 48px;
+      align-items: start;
+    }
+    .masalah-headline { grid-column: 1; grid-row: 1; order: 0; }
+    .masalah-body     { grid-column: 1; grid-row: 2; order: 0; }
+    .masalah-grid .problem-img {
+      grid-column: 2; grid-row: 1 / 3; order: 0;
+      max-height: none;
+    }
+
+    .how-grid { grid-template-columns: repeat(3, 1fr); }
+    .produk-cards { grid-template-columns: repeat(3, 1fr); }
+    .compare-box { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .offer-box { padding: 52px 48px; }
+    .mockup-wrap { max-width: 400px; }
+
+    p { font-size: 17px; }
+  }
+
+  /* ─────────────────────────────────────────
+     STICKY CTA BAR
+  ───────────────────────────────────────── */
+  @keyframes stickySlideIn {
+    from { transform: translateY(110%); }
+    to   { transform: translateY(0); }
+  }
+
+  #sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: var(--forest-deep);
+    border-top: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 -6px 32px rgba(0,0,0,.3);
+    padding: 12px 20px;
+    /* CSS animation — muncul 2 detik setelah load, no JS needed */
+    animation: stickySlideIn 0.4s cubic-bezier(.4,0,.2,1) 2s both;
+  }
+
+  /* JS hanya tambah .hidden saat user sudah di section offer */
+  #sticky-cta.hidden {
+    animation: none;
+    transform: translateY(110%) !important;
+    transition: transform 0.35s ease;
+  }
+
+  .sticky-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sticky-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .sticky-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,.5);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .sticky-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sticky-strike {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: rgba(250,247,242,.35);
+    text-decoration: line-through;
+  }
+
+  .sticky-final {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--terra);
+    line-height: 1;
+  }
+
+  .sticky-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--terra);
+    padding: 13px 22px;
+    border-radius: var(--r-md);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 16px rgba(166,95,69,.4);
+  }
+
+  .sticky-btn:hover {
+    background: var(--terra-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Mobile: compact, stack hides label */
+  @media (max-width: 480px) {
+    #sticky-cta { padding: 10px 16px; }
+    .sticky-label { display: none; }
+    .sticky-final { font-size: 18px; }
+    .sticky-btn { font-size: 13px; padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="tag tag-light reveal">Untuk Kamu yang Belum Mau Menyerah</span>
+    <h1 class="reveal reveal-delay-1">
+      Pasanganmu Sudah Menjauh — dan Setiap Kali Kamu Coba Ngobrol, Ujungnya <span>Makin Jauh.</span> Ada Cara Lain.
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Panduan + skrip siap pakai untuk membuka percakapan yang aman dengan pasanganmu — bahkan kalau dia sudah bilang ingin berpisah, sudah sangat dingin, atau sudah lama menghindar dari semua obrolanmu.
+    </p>
+    <div class="hero-cta-wrap reveal reveal-delay-3">
+      <a href="#penawaran" class="btn-primary">
+        Ya, Saya Mau Coba Cara yang Berbeda <span class="arrow">→</span>
+      </a>
+      <span class="hero-note">✦ Bisa dimulai dalam 48 jam &nbsp;·&nbsp; Baca dari HP kapan saja</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MASALAH
+════════════════════════════════════════════ -->
+<section id="masalah" class="section">
+  <div class="container">
+    <div class="masalah-grid">
+      <div class="masalah-headline">
+        <span class="tag reveal">Kamu Nggak Sendirian</span>
+        <h2 class="reveal">Rasanya Kamu Sudah Coba Segalanya. Tapi Pasanganmu Makin Jauh.</h2>
+      </div>
+      <div class="problem-img reveal">
+        <img src="https://drive.google.com/thumbnail?id=12wY_vYQFfrUwF15v-H4c64pp8Rg4ayZ2&sz=w1200" alt="Seseorang yang lelah menatap HP sendirian" loading="lazy">
+      </div>
+      <div class="masalah-body">
+        <p class="reveal">Kamu sudah coba ngobrol baik-baik. Sudah coba tenang. Kasih ruang. Kirim pesan panjang — tapi cuma dibaca, nggak dibalas. Atau dibalas singkat, lalu diam lagi.</p>
+        <ul class="pain-list reveal">
+          <li>Kalian serumah tapi rasanya kayak tinggal sama orang asing</li>
+          <li>Makan malam sama-sama tanpa satu pun kata yang keluar</li>
+          <li>Takut salah ngomong lagi, takut malah makin parah</li>
+          <li>Suatu hari pasanganmu bilang: <em>"Mungkin kita memang lebih baik pisah."</em></li>
+        </ul>
+        <p class="reveal">Bukan karena kamu kurang berusaha. Tapi karena cara paling alami saat takut kehilangan — memohon, menuntut jawaban, menjelaskan panjang — justru yang paling cepat bikin pasangan makin menutup diri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SOCIAL PROOF #1
+════════════════════════════════════════════ -->
+<section id="sp1" class="section">
+  <div class="container">
+    <h2 class="reveal">Banyak yang Ngerasa Sudah Terlambat. Ternyata Belum.</h2>
+    <div class="proof-card reveal">
+      <p class="proof-body">
+        Seorang suami di Surabaya. Istrinya sudah mau ajukan gugatan. Setiap percakapan selalu berakhir dengan istrinya pergi ke kamar atau dia yang meledak duluan.
+        <br><br>
+        Dalam 48 jam setelah baca panduan ini, untuk pertama kalinya istrinya mau duduk dan ngobrol sampai selesai. Nggak ada yang pergi. Nggak ada yang meledak. Itu titik balik pertama yang mereka butuhkan.
+      </p>
+      <p class="proof-source">— Suami, 38 tahun · Surabaya</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNTUK SIAPA
+════════════════════════════════════════════ -->
+<section id="untuk-siapa" class="section">
+  <div class="container">
+    <div class="grid">
+      <div class="forwho-img reveal">
+        <img src="https://drive.google.com/thumbnail?id=1xx964dWVzG43E8uJPzVrI88G1y_D6ocT&sz=w1200" alt="Seseorang yang sedang merenung dengan penuh tekad" loading="lazy">
+      </div>
+      <div>
+        <span class="tag tag-light reveal">Ini Untukmu</span>
+        <h2 class="reveal">Kamu Baca Ini Tepat Waktu Kalau...</h2>
+        <ul class="check-list reveal">
+          <li><span class="chk">✓</span> Pasanganmu sudah sangat dingin dan menjauh, tapi kamu masih belum mau menyerah</li>
+          <li><span class="chk">✓</span> Pasanganmu pernah atau sudah bilang ingin berpisah, dan kamu nggak tahu harus ngomong apa</li>
+          <li><span class="chk">✓</span> Setiap kali kalian ngobrol, ujungnya selalu sama: salah satu pergi, diam berhari-hari, atau makin ada jarak</li>
+          <li><span class="chk">✓</span> Kamu takut salah langkah lagi — takut satu kata yang salah justru mempercepat keputusan yang nggak kamu mau</li>
+          <li><span class="chk">✓</span> Kamu masih cinta. Dan kamu mau coba. Tapi butuh cara yang berbeda dari yang sudah kamu coba selama ini</li>
+        </ul>
+        <div class="not-for reveal">
+          <p class="label">Bukan untuk situasi ini</p>
+          <p>Kalau ada kekerasan fisik atau ancaman keselamatan di dalam rumah tanggamu, prioritasnya adalah keselamatanmu dulu — bukan memperbaiki percakapan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     AKAR MASALAH
+════════════════════════════════════════════ -->
+<section id="akar" class="section">
+  <div class="container">
+    <span class="tag reveal">Kenapa Cara Lama Nggak Berhasil</span>
+    <h2 class="reveal">Bukan Kurang Berusaha. Tapi Caranya yang Terus Memicu Pertahanan Pasanganmu.</h2>
+    <p class="reveal">Saat pasangan sudah memasang tembok, otak manusia berhenti memproses <em>isi</em> dari apa yang kamu katakan.</p>
+    <div class="insight-box reveal">
+      <p class="signal">"Yang diproses cuma satu sinyal: aman atau tidak aman? Kalau jawabannya tidak aman — walaupun niatmu baik — pintu langsung menutup sebelum satu pun kata-katamu sempat masuk."</p>
+    </div>
+    <p class="reveal">Itu kenapa chat panjang nggak dibalas. Itu kenapa penjelasan yang sudah disiapkan tetap berakhir dengan dia pergi. Yang perlu diubah bukan kata-katanya — tapi kondisi emosional di mana kata-kata itu dikirim. Dan itu ada dalam kendalimu.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     METODE
+════════════════════════════════════════════ -->
+<section id="metode" class="section" style="background: var(--cream-dark);">
+  <div class="container">
+    <span class="tag reveal">Pendekatannya Berbeda</span>
+    <h2 class="reveal">Kenalkan: Metode Percakapan Titik Balik 48 Jam</h2>
+    <p class="intro reveal">Ini bukan "coba ngomong lebih sabar" atau "coba kasih ruang dulu." Ini urutan langkah yang dirancang khusus untuk saat pasangan sudah sangat defensif — di mana pendekatan biasa justru memperburuk keadaan. Dan bisa kamu jalankan sendiri.</p>
+    <div class="steps-grid">
+      <div class="step-item reveal reveal-delay-1">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Stop Kerusakan Baru</h3>
+          <p>Hentikan tindakan yang tanpa sadar terus menambah jarak — sebelum mencoba apapun yang lain.</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Siapkan Dirimu Dulu</h3>
+          <p>Masuk ke percakapan dengan niat yang jelas dan kondisi emosi yang cukup stabil.</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Buka Pintu Tanpa Menekan</h3>
+          <p>Minta kesempatan bicara dengan cara yang tidak langsung memicu pertahanan pasangan.</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-2">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Dengarkan Sampai Tembok Turun</h3>
+          <p>Sebelum kamu bisa menyampaikan apapun, pasanganmu perlu merasa benar-benar didengar.</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-3">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Bicara Jujur Tanpa Menyerang</h3>
+          <p>Sampaikan perasaanmu dan harapanmu dengan cara yang membuka, bukan memicu pertahanan baru.</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-3">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h3>Kunci Langkah Kecil Berikutnya</h3>
+          <p>Tutup percakapan bukan dengan komitmen besar, tapi dengan satu langkah kecil yang menjaga pintu tetap terbuka.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════ -->
+<section id="how" class="section">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center;">Cara Pakainya</span>
+    <h2 class="reveal">Cara Kerjanya Simpel. Bukan Mudah — Tapi Simpel dan Bisa Dimulai Malam Ini.</h2>
+    <p class="how-sub reveal">Kamu nggak harus baca semua dulu. Buka bagian yang kamu butuhkan hari ini, dan mulai dari sana.</p>
+    <div class="how-grid">
+      <div class="how-card reveal">
+        <div class="how-number">01</div>
+        <h3>Baca panduan intinya</h3>
+        <p>Mulai dari bagian "Sebelum Kita Mulai" — ditulis khusus untuk kamu yang mungkin lagi panik sekarang. 30–60 menit, bisa dari HP.</p>
+        <span class="how-meta">⏱ 30–60 menit</span>
+      </div>
+      <div class="how-card reveal reveal-delay-1">
+        <div class="how-number">02</div>
+        <h3>Pilih skrip & siapkan dirimu</h3>
+        <p>Buka Bank Skrip, pilih kalimat yang paling cocok dengan kondisi pasanganmu, dan isi Worksheet Niat. Biar kamu masuk ke percakapan dengan kepala yang lebih jernih.</p>
+        <span class="how-meta">⏱ 20 menit</span>
+      </div>
+      <div class="how-card reveal reveal-delay-2">
+        <div class="how-number">03</div>
+        <h3>Jalankan dalam 48 jam</h3>
+        <p>Pilih waktu yang tepat, buka dengan kalimat bertekanan rendah, dan ikuti urutannya. Satu percakapan yang nggak berakhir meledak sudah merupakan kemajuan yang nyata.</p>
+        <span class="how-meta">⏱ Dalam 48 jam</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ISI PRODUK
+════════════════════════════════════════════ -->
+<section id="produk" class="section">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center;">Yang Kamu Dapatkan</span>
+    <h2 class="reveal">Ini Semua yang Kamu Dapatkan Hari Ini</h2>
+    <p class="produk-sub reveal">Tiga file lengkap yang saling melengkapi — dari pemahaman, skrip, sampai rencana langkah demi langkah.</p>
+    <div class="mockup-wrap reveal">
+      <img src="https://drive.google.com/thumbnail?id=1ktWauHYRGv2m_V8m2N4Tl3jXd-O14Ne_&sz=w1200" alt="Mockup produk Titik Balik Pernikahan" loading="lazy">
+    </div>
+    <div class="produk-cards">
+      <div class="produk-card reveal">
+        <div class="card-emoji">📘</div>
+        <span class="card-badge">Ebook Utama</span>
+        <h3>Titik Balik Pernikahan</h3>
+        <p class="page-count">70 halaman</p>
+        <p>Panduan lengkap Metode 48 Jam — kenapa cara lama gagal, bagaimana tembok emosi bekerja, dan rencana praktis jam per jam. Bisa dibaca saat kamu lagi panik sekalipun.</p>
+      </div>
+      <div class="produk-card reveal reveal-delay-1">
+        <div class="card-emoji">📋</div>
+        <span class="card-badge">Bonus #1</span>
+        <h3>Bank Skrip Percakapan Darurat</h3>
+        <p class="page-count">27 halaman</p>
+        <p>Buka, cari situasimu, pilih skripnya. Sudah ada kalimat untuk saat pasangan dingin, saat dia bilang ingin berpisah, saat kamu blank dan nggak tahu harus bilang apa.</p>
+      </div>
+      <div class="produk-card reveal reveal-delay-2">
+        <div class="card-emoji">📓</div>
+        <span class="card-badge">Bonus #2</span>
+        <h3>Workbook 48 Jam Titik Balik</h3>
+        <p class="page-count">23 halaman</p>
+        <p>Checklist, worksheet niat, peta respons pasangan untuk setiap kondisi, rencana 48 jam step by step, dan lembar refleksi setelahnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SOCIAL PROOF #2
+════════════════════════════════════════════ -->
+<section id="sp2" class="section">
+  <div class="container">
+    <h2 class="reveal">Yang Paling Sering Mereka Bilang Setelah Coba: <em>"Kenapa Aku Nggak Tahu Cara Ini Dari Dulu?"</em></h2>
+    <div class="proof-card reveal">
+      <p class="proof-body">
+        Seorang istri di Bandung. Suaminya bilang hubungan mereka sudah nggak bisa diselamatkan. Setiap kali dia coba ngobrol, suaminya langsung defensif atau pergi.
+        <br><br>
+        Setelah baca panduan ini, dia mulai dengan mendengarkan — bukan menjelaskan. Suaminya bicara dua jam tentang hal yang belum pernah disampaikan sebelumnya. Untuk pertama kalinya, dia merasa benar-benar <em>didengar</em>. Itu yang jadi titik baliknya.
+      </p>
+      <p class="proof-source">— Istri, 35 tahun · Bandung</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     VALUE FRAMING
+════════════════════════════════════════════ -->
+<section id="value" class="section">
+  <div class="container">
+    <span class="tag reveal">Nilai yang Kamu Dapat</span>
+    <h2 class="reveal">Satu Sesi Konseling Pernikahan Bisa Rp400.000–800.000. Dan Biasanya Butuh 4–6 Sesi.</h2>
+    <p class="reveal">Panduan ini bukan pengganti konseling. Tapi kalau kamu lagi di titik "nggak tahu harus mulai dari mana" — ini langkah pertama yang bisa diambil malam ini, dari HP, kurang dari harga makan malam berdua.</p>
+    <div class="compare-box">
+      <div class="compare-item bad reveal">
+        <span class="icon">😮‍💨</span>
+        <span>Terus coba cara yang sama, berharap hasilnya berbeda — sementara jarak di antara kalian makin besar</span>
+      </div>
+      <div class="compare-item good reveal reveal-delay-1">
+        <span class="icon">✦</span>
+        <span>Punya urutan yang jelas, skrip yang siap dipakai, dan pemahaman kenapa cara lama terus gagal — kurang dari harga makan malam berdua</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SOCIAL PROOF #3
+════════════════════════════════════════════ -->
+<section id="sp3" class="section">
+  <div class="container">
+    <h2 class="reveal">Mereka Nggak Nyari Keajaiban. Mereka Cuma Butuh Satu Cara yang Benar Untuk Memulai.</h2>
+    <div class="proof-card reveal">
+      <p class="proof-body">
+        Seorang suami di Jakarta. Setiap percakapan selalu berakhir dengan saling mendiamkan berhari-hari. Sudah coba lebih tenang, kasih ruang — nggak ada yang berhasil.
+        <br><br>
+        Setelah pakai skrip pembuka dari Bank Skrip, istrinya nggak langsung pergi. Percakapan berlanjut.
+        <br><br>
+        <em>"Itu aja udah terasa kayak mukjizat kecil. Nahan percakapan lebih dari 5 menit tanpa ada yang pergi — itu belum pernah berhasil sebelumnya."</em>
+      </p>
+      <p class="proof-source">— Suami, 41 tahun · Jakarta</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PENAWARAN + CTA
+════════════════════════════════════════════ -->
+<section id="penawaran">
+  <div class="container">
+    <span class="tag tag-light reveal" style="display:block;text-align:center;">Ambil Langkah Pertama Hari Ini</span>
+    <h2 class="reveal">Kamu Sudah Cukup Lama di Tempat yang Sama.</h2>
+    <p class="offer-sub reveal">Satu kali bayar. Akses selamanya. Bisa dimulai malam ini.</p>
+
+    <div class="offer-box reveal">
+      <div class="offer-mockup">
+        <img src="https://drive.google.com/thumbnail?id=1ktWauHYRGv2m_V8m2N4Tl3jXd-O14Ne_&sz=w1200" alt="Produk Titik Balik Pernikahan" loading="lazy">
+      </div>
+
+      <ul class="offer-includes">
+        <li><span class="inc-check">✓</span> Ebook Utama — Titik Balik Pernikahan (70 halaman)</li>
+        <li><span class="inc-check">✓</span> Bonus 1 — Bank Skrip Percakapan Darurat (27 halaman)</li>
+        <li><span class="inc-check">✓</span> Bonus 2 — Workbook 48 Jam Titik Balik (23 halaman)</li>
+        <li><span class="inc-check">✓</span> Akses seumur hidup — baca dari HP kapan saja</li>
+        <li><span class="inc-check">✓</span> Tanpa biaya bulanan</li>
+      </ul>
+
+      <div class="price-block">
+        <span class="price-strike">Rp297.000</span>
+        <span class="price-final" id="price-final">Rp127.000</span>
+        <span class="price-note">Bayar sekali, akses selamanya</span>
+      </div>
+
+      <div class="cta-wrap">
+        <a href="#" class="btn-primary">
+          Ya, Saya Mau Mulai Dengan Cara yang Berbeda <span class="arrow">→</span>
+        </a>
+        <div class="risk-badges">
+          <span class="risk-badge"><span class="badge-icon">✓</span> Akses seumur hidup</span>
+          <span class="risk-badge"><span class="badge-icon">✓</span> Tanpa biaya bulanan</span>
+          <span class="risk-badge"><span class="badge-icon">✓</span> Baca dari HP</span>
+          <span class="risk-badge"><span class="badge-icon">✓</span> Pembayaran aman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section id="faq" class="section">
+  <div class="container">
+    <h2 class="reveal">Masih Ada Pertanyaan?</h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          Bagaimana kalau pasanganku sama sekali tidak mau diajak bicara?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Ada bagian khusus — skrip untuk membuka pintu saat pasangan menolak, dan cara merespons penolakan tanpa memperburuk keadaan. Kamu nggak perlu nunggu pasanganmu "siap" untuk mulai mempersiapkan dirimu.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q">
+          Apakah ini bisa bantu kalau masalah kami sudah sangat berat?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Panduan ini nggak janji rekonsiliasi instan. Yang ada: urutan langkah yang berbeda dari yang selama ini dicoba, lengkap dengan skrip untuk setiap situasi. Satu percakapan yang nggak langsung meledak adalah awal yang nyata.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-q">
+          Apakah pasanganku harus ikut baca juga?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Nggak. Kamu yang menjalankannya sendiri. Pasanganmu nggak perlu tahu, nggak perlu baca buku yang sama. Kamu yang berubah cara pendekatannya — dan itu sudah cukup untuk membuat percakapan terasa berbeda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER CTA
+════════════════════════════════════════════ -->
+<section id="footer-cta">
+  <div class="container">
+    <h2 class="reveal">Satu Langkah yang Berbeda Bisa Mengubah Segalanya.</h2>
+    <p class="reveal">Kamu sudah lama di posisi ini. Coba sekali lagi — dengan cara yang berbeda.</p>
+    <div style="display:flex;justify-content:center;" class="reveal">
+      <a href="#penawaran" class="btn-primary">
+        Ya, Saya Mau Mulai Hari Ini <span class="arrow">→</span>
+      </a>
+    </div>
+    <p class="small-note">Akses seumur hidup · Tanpa biaya bulanan · Baca dari HP kapan saja</p>
+  </div>
+</section>
+
+<script>
+  // ── Intersection Observer: reveal on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger hero reveals immediately
+  setTimeout(() => {
+    document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 150);
+    });
+  }, 200);
+
+  // ── Price reveal animation ──
+  const priceEl = document.getElementById('price-final');
+  const priceObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        priceEl.classList.add('revealed');
+        priceObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  if (priceEl) priceObserver.observe(priceEl);
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Smooth scroll for anchor links ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── Sticky CTA — CSS shows it, JS only hides at offer section ──
+  (function () {
+    var bar = document.getElementById('sticky-cta');
+    if (!bar) return;
+
+    function check() {
+      var inOffer = ['penawaran', 'footer-cta'].some(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return false;
+        var r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      });
+      bar.classList.toggle('hidden', inOffer);
+    }
+
+    window.addEventListener('scroll',   check, { passive: true });
+    document.addEventListener('scroll', check, { passive: true });
+    setInterval(check, 300);
+    check();
+  })();
+</script>
+
+<!-- ═══ STICKY CTA BAR ═══ -->
+<div id="sticky-cta" role="complementary" aria-label="Penawaran">
+  <div class="sticky-inner">
+    <div class="sticky-meta">
+      <span class="sticky-label">Titik Balik Pernikahan</span>
+      <div class="sticky-price-row">
+        <span class="sticky-strike">Rp297.000</span>
+        <span class="sticky-final">Rp127.000</span>
+      </div>
+    </div>
+    <a href="#penawaran" class="sticky-btn">
+      Ya, Saya Mau <span>→</span>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
